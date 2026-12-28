@@ -127,27 +127,21 @@ export function FormField({ layout = "column", description, label, name, type, m
     const css = [ 'formfield' ];
     css.push(`formfield-layout-${layout}`);
 
-    const WrappingLayout = ({ children }: { children: ReactNode }) => (
+    if (type === "textarea") return (
         <FormFieldLayout label={label} layout={layout} description={description}>
-            {children}
+            <TextArea {...inputArgs}/>
         </FormFieldLayout>
     );
 
-    if (type === "textarea") return (
-        <WrappingLayout>
-            <TextArea {...inputArgs}/>
-        </WrappingLayout>
-    );
-
     if (type === "select") return (
-        <WrappingLayout>
+        <FormFieldLayout label={label} layout={layout} description={description}>
             <SelectInput {...inputArgs} />
-        </WrappingLayout>
+        </FormFieldLayout>
     );
 
     return (
-        <WrappingLayout>
+        <FormFieldLayout label={label} layout={layout} description={description}>
             <Input {...inputArgs}/>
-        </WrappingLayout>
+        </FormFieldLayout>
     );
 };
