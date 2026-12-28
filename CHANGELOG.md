@@ -10,3 +10,4 @@
 ### Fixed
 
 - FormFieldLine behaves like a FormField (it takes label and option description in addition to inputs)
+- FormField no longer remounts its input on every re-render, so the input keeps its focus and value.
